@@ -1,0 +1,114 @@
+.tech-section{
+    padding:70px 8%;
+    background:#fff;
+}
+
+/* Heading Left */
+.sub-title{
+    color:#2563eb;
+    font-size:14px;
+    font-weight:700;
+    letter-spacing:2px;
+    text-transform:uppercase;
+    text-align:left;
+    margin-bottom:10px;
+}
+
+.title{
+    font-size:38px;
+    font-weight:700;
+    color:#1f2937;
+    text-align:left;
+    margin-bottom:15px;
+}
+
+.description{
+    max-width:700px;
+    color:#6b7280;
+    line-height:1.8;
+    text-align:left;
+    margin-bottom:40px;
+}
+
+/* Cards */
+.tech-grid{
+    display:grid;
+    grid-template-columns:repeat(5,1fr);
+    gap:20px;
+}
+
+.tech-card{
+    background:#fff;
+    border:1px solid #e5e7eb;
+    border-radius:12px;
+    padding:25px;
+    text-align:center;
+    box-shadow:0 5px 15px rgba(0,0,0,.08);
+    transition:.3s;
+}
+
+.tech-card:hover{
+    transform:translateY(-6px);
+}
+
+.tech-icon{
+    font-size:50px;
+    margin-bottom:15px;
+}
+
+.tech-card h4{
+    font-size:17px;
+    color:#1f2937;
+    margin:0;
+}
+
+/* Button Center */
+.btn-box{
+    display:flex;
+    justify-content:center;
+    margin-top:40px;
+}
+
+.view-btn{
+    background:#2563eb;
+    color:#fff;
+    border:none;
+    padding:14px 30px;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.view-btn:hover{
+    background:#1d4ed8;
+}
+
+/* Responsive */
+@media(max-width:992px){
+    .tech-grid{
+        grid-template-columns:repeat(3,1fr);
+    }
+}
+
+@media(max-width:768px){
+    .tech-grid{
+        grid-template-columns:repeat(2,1fr);
+    }
+
+    .title,
+    .sub-title,
+    .description{
+        text-align:center;
+    }
+
+    .description{
+        margin:0 auto 30px;
+    }
+}
+
+@media(max-width:480px){
+    .tech-grid{
+        grid-template-columns:1fr;
+    }
+}

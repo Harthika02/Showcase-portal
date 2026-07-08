@@ -1,0 +1,142 @@
+.events-section{
+    padding:60px 40px;
+    background:#f8faff;
+}
+
+
+.events-heading{
+    text-align:left;
+    max-width:1200px;
+    margin:0 auto 40px;
+}
+
+
+.events-heading h2{
+    color:#0057ff;
+    font-size:36px;
+    font-weight:700;
+    margin-bottom:10px;
+}
+
+
+.events-heading p{
+    color:#666;
+    font-size:16px;
+}
+
+
+/* Event Card */
+
+.event-card{
+
+    background:white;
+
+    border-radius:15px;
+
+    box-shadow:0 5px 15px rgba(0,0,0,0.1);
+
+    overflow:hidden;
+
+    margin:10px;
+
+}
+
+
+
+.event-card img{
+
+    width:100%;
+
+    height:230px;
+
+    object-fit:cover;
+
+}
+
+
+
+.event-card h3{
+
+    text-align:center;
+
+    margin:15px 0 10px;
+
+    font-size:18px;
+
+    color:#222;
+
+}
+
+
+
+.event-description{
+
+    text-align:center;
+
+    color:#666;
+
+    font-size:14px;
+
+    line-height:1.6;
+
+    padding:0 15px 20px;
+
+}
+
+
+
+/* Swiper */
+
+.swiper{
+
+    padding-bottom:45px;
+
+}
+
+
+.swiper-button-next,
+.swiper-button-prev{
+
+    color:#0057ff;
+
+}
+
+
+.swiper-pagination-bullet{
+
+    background:#0057ff;
+
+}
+
+
+
+/* Responsive */
+
+@media (max-width:992px){
+
+    .events-heading h2{
+
+        font-size:30px;
+
+    }
+
+}
+
+
+
+@media (max-width:600px){
+
+    .events-section{
+
+        padding:40px 20px;
+
+    }
+
+
+    .event-card img{
+
+        height:200px;
+
+    }
+
+}

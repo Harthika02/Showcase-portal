@@ -1,0 +1,354 @@
+@import url("https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400&family=Inter:wght@400;500;600&display=swap");
+
+:root {
+  --ink-900: #0f1b2d;
+  --ink-800: #16273e;
+  --paper: #f7f7f4;
+  --paper-line: #e4e2da;
+  --gold: #c9a227;
+  --gold-soft: rgba(201, 162, 39, 0.16);
+  --slate: #5b6672;
+  --slate-light: #98a1ab;
+  --error: #b3402a;
+
+  --font-display: "Newsreader", "Georgia", serif;
+  --font-body: "Inter", system-ui, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.portal {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
+  background: var(--paper);
+  font-family: var(--font-body);
+  color: var(--ink-900);
+}
+
+/* ---------- Left brand panel ---------- */
+
+.portal-panel {
+  position: relative;
+  background: radial-gradient(120% 140% at 100% 0%, #1c3150 0%, var(--ink-900) 55%, #0a1422 100%);
+  color: #f2efe6;
+  display: flex;
+  align-items: center;
+  padding: 4rem 3.5rem;
+  overflow: hidden;
+}
+
+.portal-panel::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image: linear-gradient(
+      transparent 0,
+      transparent calc(100% - 1px),
+      rgba(247, 247, 244, 0.045) 100%
+    ),
+    linear-gradient(
+      90deg,
+      transparent 0,
+      transparent calc(100% - 1px),
+      rgba(247, 247, 244, 0.045) 100%
+    );
+  background-size: 42px 42px;
+  pointer-events: none;
+}
+
+.portal-panel-content {
+  position: relative;
+  max-width: 30rem;
+}
+
+.portal-mark {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  margin-bottom: 3.25rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--gold);
+}
+
+.portal-mark-glyph {
+  font-size: 0.85rem;
+}
+
+.portal-headline {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: clamp(2.1rem, 3vw, 2.85rem);
+  line-height: 1.14;
+  letter-spacing: -0.01em;
+  margin: 0 0 1.1rem;
+  color: #faf8f2;
+}
+
+.portal-subhead {
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #c3cad4;
+  max-width: 26rem;
+  margin: 0 0 3rem;
+}
+
+.portal-ledger {
+  width: 100%;
+  max-width: 22rem;
+  height: auto;
+}
+
+.ledger-rule {
+  stroke: rgba(247, 247, 244, 0.12);
+  stroke-width: 1;
+}
+
+.ledger-trend {
+  fill: none;
+  stroke: var(--gold);
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.ledger-point {
+  fill: var(--gold);
+}
+
+/* ---------- Right form area ---------- */
+
+.portal-form-area {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 3rem 2rem;
+}
+
+.portal-form {
+  width: 100%;
+  max-width: 24rem;
+}
+
+.portal-form-header {
+  margin-bottom: 2.25rem;
+}
+
+.portal-form-header h2 {
+  font-family: var(--font-display);
+  font-size: 1.9rem;
+  font-weight: 500;
+  margin: 0 0 0.4rem;
+  color: var(--ink-900);
+}
+
+.portal-form-header p {
+  margin: 0;
+  font-size: 0.925rem;
+  color: var(--slate);
+}
+
+.field {
+  margin-bottom: 1.35rem;
+}
+
+.field label {
+  display: block;
+  font-size: 0.825rem;
+  font-weight: 600;
+  color: var(--ink-800);
+  margin-bottom: 0.4rem;
+}
+
+.field-label-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+}
+
+.field-link {
+  font-size: 0.8rem;
+  color: var(--slate);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+}
+
+.field-link:hover {
+  color: var(--ink-900);
+  border-bottom-color: var(--slate-light);
+}
+
+.field input[type="email"],
+.field input[type="text"],
+.field input[type="password"] {
+  width: 100%;
+  padding: 0.7rem 0.85rem;
+  font-size: 0.95rem;
+  font-family: var(--font-body);
+  color: var(--ink-900);
+  background: #fff;
+  border: 1px solid var(--paper-line);
+  border-radius: 6px;
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.field input::placeholder {
+  color: var(--slate-light);
+}
+
+.field input:focus-visible {
+  border-color: var(--ink-900);
+  box-shadow: 0 0 0 3px var(--gold-soft);
+}
+
+.field input[aria-invalid="true"] {
+  border-color: var(--error);
+}
+
+.field-error {
+  display: block;
+  margin-top: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--error);
+}
+
+.password-wrap {
+  position: relative;
+}
+
+.password-wrap input {
+  padding-right: 3.4rem;
+}
+
+.password-toggle {
+  position: absolute;
+  right: 0.6rem;
+  top: 50%;
+  transform: translateY(-50%);
+  background: none;
+  border: none;
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--slate);
+  cursor: pointer;
+  padding: 0.3rem 0.4rem;
+}
+
+.password-toggle:hover {
+  color: var(--ink-900);
+}
+
+.password-toggle:focus-visible {
+  outline: 2px solid var(--ink-900);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.field-row {
+  margin-bottom: 1.6rem;
+}
+
+.checkbox {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-size: 0.875rem;
+  color: var(--slate);
+  cursor: pointer;
+}
+
+.checkbox input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--ink-900);
+}
+
+.submit-btn {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  font-family: var(--font-body);
+  color: var(--paper);
+  background: var(--ink-900);
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s ease, transform 0.05s ease;
+}
+
+.submit-btn:hover:not(:disabled) {
+  background: var(--ink-800);
+}
+
+.submit-btn:active:not(:disabled) {
+  transform: translateY(1px);
+}
+
+.submit-btn:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.submit-btn:focus-visible {
+  outline: 2px solid var(--gold);
+  outline-offset: 2px;
+}
+
+.portal-form-footer {
+  margin-top: 1.75rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: var(--slate);
+}
+
+.portal-form-footer a {
+  color: var(--ink-900);
+  font-weight: 600;
+  text-decoration: none;
+  border-bottom: 1px solid var(--slate-light);
+}
+
+.portal-form-footer a:hover {
+  border-bottom-color: var(--ink-900);
+}
+
+/* ---------- Responsive ---------- */
+
+@media (max-width: 860px) {
+  .portal {
+    grid-template-columns: 1fr;
+  }
+
+  .portal-panel {
+    padding: 3rem 1.75rem 2.5rem;
+  }
+
+  .portal-headline {
+    font-size: clamp(1.7rem, 5vw, 2.2rem);
+  }
+
+  .portal-subhead {
+    margin-bottom: 2rem;
+  }
+
+  .portal-ledger {
+    max-width: 100%;
+  }
+
+  .portal-form-area {
+    padding: 2.5rem 1.75rem 3.5rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
